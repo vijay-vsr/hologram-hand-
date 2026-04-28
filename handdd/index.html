@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive hand-tracking experience with elastic strings. Move your hands in front of the camera to play with glowing elastic bands.">
+  <title>Elastic Hands — Interactive Hand Tracking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+      <div class="loading-spinner"></div>
+      <div class="loading-title">Elastic Hands</div>
+      <div class="loading-status" id="loading-status">Initializing…</div>
+    </div>
+
+    <!-- Permission Denied Overlay -->
+    <div class="permission-overlay hidden" id="permission-overlay">
+      <div class="icon">📷</div>
+      <h2>Camera Access Needed</h2>
+      <p>This experience needs your camera to track your hands. Please allow camera access in your browser and reload the page.</p>
+    </div>
+
+    <!-- Video + Canvas -->
+    <div class="video-wrapper">
+      <video id="webcam" autoplay playsinline muted></video>
+      <canvas id="output-canvas"></canvas>
+    </div>
+
+    <!-- FPS Counter -->
+    <div class="fps-counter" id="fps-counter">-- FPS</div>
+
+    <!-- Hand Count Badge -->
+    <div class="hand-count" id="hand-count">
+      <span class="dot"></span>
+      <span id="hand-count-text">No hands detected</span>
+    </div>
+
+    <!-- Controls Panel -->
+    <div class="controls-panel" id="controls-panel">
+      <h3>Controls</h3>
+
+      <div class="control-group">
+        <label>Theme</label>
+        <div class="theme-buttons">
+          <button class="theme-btn active" data-theme="neon">Neon</button>
+          <button class="theme-btn" data-theme="aurora">Aurora</button>
+          <button class="theme-btn" data-theme="fire">Fire</button>
+          <button class="theme-btn" data-theme="ocean">Ocean</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="toggle-row">
+          <label>Skeleton</label>
+          <div class="toggle-switch active" id="toggle-skeleton"></div>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <div class="toggle-row">
+          <label>Particles</label>
+          <div class="toggle-switch active" id="toggle-particles"></div>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <label>Snap Distance</label>
+        <input type="range" id="snap-range" min="0.2" max="1.0" step="0.05" value="0.7">
+      </div>
+    </div>
+
+    <!-- Instructions -->
+    <div class="instructions" id="instructions">
+      <span class="emoji">🖐️✨🖐️</span>
+      <p>Show <strong>both hands</strong> to the camera.<br>Elastic strings connect your fingertips. Stretch them!</p>
+    </div>
+
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
